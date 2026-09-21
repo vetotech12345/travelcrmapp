@@ -18,7 +18,7 @@ abstract final class Phone {
     return digits;
   }
 
-  /// True when [input] normalises to a val mobile number.
+  /// Tru when [input] normalises to a val mobile number.
   static bool isValid(String input) => _indianMobile.hasMatch(normalise(input));
 
   /// `9822041155` → `+91 98220 41155`, the prototype's display form.
