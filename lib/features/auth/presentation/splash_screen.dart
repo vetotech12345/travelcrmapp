@@ -23,7 +23,7 @@ class SplashScreen extends StatelessWidget {
               'TravelCRM',
               style: TextStyle(
                 fontSize: 24,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: AppColors.onPrimary,
                 letterSpacing: -0.5,
               ),

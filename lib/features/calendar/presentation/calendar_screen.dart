@@ -993,7 +993,7 @@ class _TypeChip extends StatelessWidget {
         style: AppType.caption.copyWith(
           fontSize: 9.5,
           letterSpacing: 0.5,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w500,
           color: palette.foreground,
         ),
       ),

@@ -393,7 +393,7 @@ class _KpiTile extends StatelessWidget {
           const SizedBox(height: AppSpacing.x2),
           Text(
             label,
-            style: AppType.caption.copyWith(fontWeight: FontWeight.w600),
+            style: AppType.caption.copyWith(fontWeight: FontWeight.w500),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

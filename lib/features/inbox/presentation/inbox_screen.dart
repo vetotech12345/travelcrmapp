@@ -264,7 +264,7 @@ class _ConversationRow extends StatelessWidget {
                         conversation.contactName,
                         style: unread
                             ? AppType.h3
-                            : AppType.h3.copyWith(fontWeight: FontWeight.w600),
+                            : AppType.h3.copyWith(fontWeight: FontWeight.w400),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),

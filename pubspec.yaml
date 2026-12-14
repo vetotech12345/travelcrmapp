@@ -64,6 +64,7 @@ dev_dependencies:
   freezed: ^3.2.5
   json_serializable: ^6.14.1
   mocktail: ^1.0.5
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -80,18 +81,18 @@ flutter:
   # downloads its faces on first paint, which blocks the UI thread on a device
   # with no connectivity — an app must render its own typeface offline.
   fonts:
-    - family: Plus Jakarta Sans
+    # The React web app's face, so the two clients match. Same four weights it
+    # loads from Google Fonts; licence in assets/fonts/Poppins-OFL.txt.
+    - family: Poppins
       fonts:
-        - asset: assets/fonts/PlusJakartaSans-400.ttf
+        - asset: assets/fonts/Poppins-400.ttf
           weight: 400
-        - asset: assets/fonts/PlusJakartaSans-500.ttf
+        - asset: assets/fonts/Poppins-500.ttf
           weight: 500
-        - asset: assets/fonts/PlusJakartaSans-600.ttf
+        - asset: assets/fonts/Poppins-600.ttf
           weight: 600
-        - asset: assets/fonts/PlusJakartaSans-700.ttf
+        - asset: assets/fonts/Poppins-700.ttf
           weight: 700
-        - asset: assets/fonts/PlusJakartaSans-800.ttf
-          weight: 800
     - family: IBM Plex Mono
       fonts:
         - asset: assets/fonts/IBMPlexMono-400.ttf

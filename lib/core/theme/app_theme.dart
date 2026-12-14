@@ -41,7 +41,7 @@ abstract final class AppTheme {
       surfaceContainer: AppColors.canvas,
       outline: AppColors.border,
       outlineVariant: AppColors.line,
-      shadow: Color(0x0A101828),
+      shadow: Color(0x08000000),
     );
 
     return ThemeData(

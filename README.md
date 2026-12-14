@@ -88,7 +88,7 @@ nothing to absorb.
 
 ### Design system
 
-Plus Jakarta Sans and IBM Plex Mono are **bundled** (`assets/fonts/`). They are
+Poppins and IBM Plex Mono are **bundled** (`assets/fonts/`). They are
 deliberately not loaded through `google_fonts`: that package fetches faces over
 HTTP on first paint, which hangs the UI thread on an offline device.
 

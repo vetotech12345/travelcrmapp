@@ -173,7 +173,7 @@ class _ActionRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(9),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x290F172A),
+                    color: Color(0x29000000),
                     offset: Offset(0, 4),
                     blurRadius: 12,
                   ),
@@ -181,7 +181,7 @@ class _ActionRow extends StatelessWidget {
               ),
               child: Text(
                 action.label,
-                style: AppType.chip.copyWith(fontSize: 12, fontWeight: FontWeight.w700),
+                style: AppType.chip.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
               ),
             ),
             const SizedBox(width: 9),
@@ -195,7 +195,7 @@ class _ActionRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadii.field),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x2E0F172A),
+                    color: Color(0x2E000000),
                     offset: Offset(0, 4),
                     blurRadius: 14,
                   ),

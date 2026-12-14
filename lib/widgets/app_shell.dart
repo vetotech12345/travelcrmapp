@@ -110,7 +110,7 @@ class _TopBar extends StatelessWidget {
                     const SizedBox(width: AppSpacing.x8),
                     Text(
                       'TravelCRM',
-                      style: AppType.h2.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.4),
+                      style: AppType.h2.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.4),
                     ),
                   ],
                 ),
@@ -135,13 +135,13 @@ class _TopBar extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.blueTint,
                         shape: BoxShape.circle,
-                        border: Border.all(color: const Color(0xFFBFDBFE), width: 1.5),
+                        border: Border.all(color: AppColors.borderActive, width: 1.5),
                       ),
                       child: Text(
                         initials,
                         style: AppType.chip.copyWith(
                           fontSize: 12,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.primaryDark,
                         ),
                       ),
@@ -245,6 +245,9 @@ class _BarButton extends StatelessWidget {
   }
 }
 
+/// A floating pill, Telegram-style: inset from the screen edges, fully rounded,
+/// lifted by a soft shadow. The page does not scroll behind it — it sits in the
+/// Scaffold's bottom slot like before, so no screen loses its last row.
 class _BottomNav extends StatelessWidget {
   const _BottomNav({
     required this.items,
@@ -258,26 +261,42 @@ class _BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: AppSpacing.bottomNavHeight,
-          child: Row(
-            children: [
-              for (var i = 0; i < items.length; i++)
-                Expanded(
-                  child: _NavButton(
-                    item: items[i],
-                    active: i == activeIndex,
-                    onTap: () => onTap(i),
-                  ),
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.gutter,
+          AppSpacing.x4,
+          AppSpacing.gutter,
+          AppSpacing.x4,
+        ),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            borderRadius: AppRadii.rPill,
+            boxShadow: AppShadows.floatingBar,
+          ),
+          child: Material(
+            color: AppColors.surface,
+            shape: const StadiumBorder(side: BorderSide(color: AppColors.line)),
+            clipBehavior: Clip.antiAlias,
+            child: SizedBox(
+              height: AppSpacing.bottomNavHeight,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x6),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++)
+                      Expanded(
+                        child: _NavButton(
+                          item: items[i],
+                          active: i == activeIndex,
+                          onTap: () => onTap(i),
+                        ),
+                      ),
+                  ],
                 ),
-            ],
+              ),
+            ),
           ),
         ),
       ),
@@ -285,6 +304,8 @@ class _BottomNav extends StatelessWidget {
   }
 }
 
+/// One tab. The active one sits on a tinted pill, as in Telegram; the rest are
+/// dark rather than grey so they still read as tappable.
 class _NavButton extends StatelessWidget {
   const _NavButton({required this.item, required this.active, required this.onTap});
 
@@ -294,7 +315,7 @@ class _NavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.primary : AppColors.faint;
+    final color = active ? AppColors.primary : AppColors.body;
 
     return Semantics(
       button: true,
@@ -302,13 +323,33 @@ class _NavButton extends StatelessWidget {
       label: item.label,
       child: InkWell(
         onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppIcon(item.icon, size: 21, color: color),
-            const SizedBox(height: AppSpacing.x4),
-            Text(item.label, style: AppType.navLabel.copyWith(color: color)),
-          ],
+        customBorder: const StadiumBorder(),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.x2, vertical: AppSpacing.x6),
+          decoration: BoxDecoration(
+            // Fades rather than pops: the tint is always there, only its alpha moves.
+            color: AppColors.blueTint.withValues(alpha: active ? 1 : 0),
+            borderRadius: AppRadii.rPill,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AppIcon(item.icon, size: 23, color: color),
+              const SizedBox(height: AppSpacing.x2),
+              // Five tabs share a 360px phone; scale a long label down rather
+              // than let it overflow the pill.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  style: AppType.navLabel.copyWith(fontSize: 11, color: color),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

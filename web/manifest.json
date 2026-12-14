@@ -1,6 +1,6 @@
 {
-    "name": "crmapp",
-    "short_name": "crmapp",
+    "name": "AgattiOneCrm",
+    "short_name": "AgattiOneCrm",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

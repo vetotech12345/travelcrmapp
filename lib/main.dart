@@ -29,7 +29,7 @@ class TravelCrmApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      title: 'TravelCRM',
+      title: 'AgattiOneCrm',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       // The prototype is a single light design; there is no dark variant to

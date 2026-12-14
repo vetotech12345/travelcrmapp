@@ -873,7 +873,7 @@ class _DayPlanCard extends StatelessWidget {
                                     text: activity.attraction,
                                     style: AppType.bodySm.copyWith(
                                       color: AppColors.ink,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w500,
                                     ),
                                   ),
                                   if (activity.description != null)
@@ -1099,7 +1099,7 @@ class _InclusionChips extends StatelessWidget {
                         item,
                         style: AppType.caption.copyWith(
                           fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: AppColors.success,
                         ),
                       ),

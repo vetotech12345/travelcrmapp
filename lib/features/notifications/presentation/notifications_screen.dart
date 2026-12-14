@@ -196,7 +196,7 @@ class _Row extends ConsumerWidget {
                   notification.title.isEmpty ? 'Notification' : notification.title,
                   style: notification.unread
                       ? AppType.h3
-                      : AppType.h3.copyWith(fontWeight: FontWeight.w600),
+                      : AppType.h3.copyWith(fontWeight: FontWeight.w400),
                 ),
                 if (notification.message != null) ...[
                   const SizedBox(height: AppSpacing.x4),

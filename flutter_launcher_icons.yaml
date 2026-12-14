@@ -1,0 +1,27 @@
+# App icon for Android, iOS and web. After changing the image, regenerate with:
+#   dart run flutter_launcher_icons
+# then undo its edit to ios/Runner.xcodeproj/project.pbxproj
+# (git checkout -- ios/Runner.xcodeproj/project.pbxproj). v0.14.4 rewrites
+# every ASSETCATALOG_* line to "AppIcon", which breaks the YES/NO setting
+# ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS. The icon name
+# is already AppIcon there, so nothing in that file needs to change.
+#
+# assets/icon/app_icon.png is a full-bleed 1024x1024 square with no
+# transparency and no rounded corners: every platform applies its own mask.
+# It is not listed under `flutter: assets:`, so it is not bundled in the app.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+
+  android: true
+  # Android 8+ adaptive icon. The background colour matches the icon's edge.
+  # An 18% inset keeps the plane's nose inside a round launcher mask.
+  adaptive_icon_background: "#002870"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+  adaptive_icon_foreground_inset: 18
+
+  ios: true
+  remove_alpha_ios: true
+
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
